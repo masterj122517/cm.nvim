@@ -1,0 +1,78 @@
+*cm.txt* For Neovim
+
+=============================================================================
+COMPILE-MODE                                                         *cm*
+
+=============================================================================
+
+DESCRIPTION *cm-description*
+
+This plugin provides a compile-mode similar to Emacs, allowing you to compile
+projects and navigate through compilation errors easily.
+
+=============================================================================
+USAGE *cm-usage*
+
+To use the plugin, simply run the `:Compile` command or press `<leader>cc`.
+
+You can also use the following commands:
+
+    :Compile        - Start compilation
+    :Recompile      - Recompile with the last command
+    :NextError      - Jump to next error
+    :PrevError      - Jump to previous error
+    :CompileClean   - Clean up compilation state
+
+=============================================================================
+CONFIGURATION *cm-configuration*
+
+You can configure the plugin using these global variables:
+
+    g:compile_mode_default_command    - Default compile command (default: "make")
+    g:compile_mode_error_patterns     - Error pattern definitions
+    g:compile_mode_auto_open          - Auto open compile window (default: true)
+    g:compile_mode_auto_close         - Auto close window after compilation (default: false)
+
+Example configuration:
+
+    vim.g.compile_mode = {
+      default_command = "make",
+      error_patterns = {
+        gcc = "([^:]+):(%d+):(%d+): (.*)",
+        clang = "([^:]+):(%d+):(%d+): (.*)",
+        make = "([^:]+):(%d+): (%w+): (.*)",
+      },
+      auto_open = true,
+      auto_close = false,
+    }
+
+=============================================================================
+KEY MAPPINGS *cm-keymappings*
+
+The following key mappings are available by default:
+
+    <leader>cc    - Compile
+    <leader>cr    - Recompile
+    ]e            - Next error
+    [e            - Previous error
+
+You can customize these mappings in your init.vim or init.lua.
+
+=============================================================================
+SUPPORTED COMPILERS *cm-compilers*
+
+The plugin supports the following compilers out of the box:
+
+    - GCC
+    - Clang
+    - Make
+    - Other compilers with standard error formats
+
+You can add custom error patterns for other compilers.
+
+=============================================================================
+CONTRIBUTING *cm-contributing*
+
+Contributions are welcome! Please open an issue or submit a pull request.
+
+=============================================================================
